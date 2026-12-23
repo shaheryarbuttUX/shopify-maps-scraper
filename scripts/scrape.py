@@ -223,7 +223,7 @@ def scrape_one(arg):
 
 def main():
     import multiprocessing as mp
-    batch=int(os.environ.get("BATCH","36"))
+    batch=int(os.environ.get("BATCH","36"))*3
     qs=build_queries()
     # deterministic rotation: each 3h slot advances by batch, full cycle ~1.75 days
     slot=int(time.time()//10800)
