@@ -23,6 +23,45 @@ def build_queries():
                 if i < len(cities):
                     c=cities[i]; qs.append((term.format(c=c), region, c))
     qs.extend(LOCAL)
+    # 2026-12-29 widening, appended AFTER the original block so
+    # existing indices/rotation state stay valid: new terms over
+    # existing + second-tier cities, new local-language queries.
+    new_cities = {
+     "US": ["Boise","Fresno","Mesa","Colorado Springs","Virginia Beach","Oakland","Bakersfield","Arlington","Baton Rouge","Stockton","Lexington","Henderson","Riverside","Santa Ana","Corpus Christi","Greensboro","Newark","Lincoln","Irvine","Toledo","Fort Wayne","Jersey City","Laredo","Lubbock","Garland","Glendale","Hialeah","Reno","Gilbert","Fremont","Spokane","Rochester","Des Moines","Modesto","Fayetteville","Tacoma","Oxnard","Fontana","Moreno Valley","Huntington Beach","Augusta","Grand Rapids","Huntsville","Little Rock","Akron","Knoxville","Worcester","Chattanooga","Providence","Oceanside","Garden Grove","Rancho Cucamonga","Santa Rosa","Vancouver WA","Springfield","Pembroke Pines","Salem","Eugene","Corona","Palmdale","Salinas","Pasadena","Rockford","Joliet","Paterson","Torrance","Bridgeport","Hayward","McKinney","Mesquite","Killeen","Naperville","Alexandria","Sunnyvale","Hollywood","Lakewood","Escondido","Savannah","Clarksville","Orange","Daytona Beach","Pomona","Fullerton","Frisco","McAllen","Hampton","Warren","Bellevue","West Valley City","Columbia SC","Overland Park","Sterling Heights","New Haven","Miramar","Waco","Thousand Oaks","Cedar Rapids","Visalia","Topeka","Elizabeth","Gainesville","Roseville","Thornton","Richardson","Simi Valley","Concord","Hartford","Kent","Santa Clara","Lafayette","Midland","Surprise","Denton","Victorville","Evansville","Santa Maria","Abilene","Athens GA","Vallejo","Lansing","Ann Arbor","Allentown","Beaumont","Independence","Provo","Norman","Berkeley","Cambridge MA","Rochester MN","Costa Mesa","Murfreesboro","Clearwater","West Covina","Miami Gardens","El Monte","Carlsbad","Fairfield","High Point","Billings","Lowell","Manchester NH","Antioch","Inglewood","Murrieta","Odessa","Downey","Clovis","Pueblo","Elgin","Sandy","Waterbury","Gresham","Centennial","Boulder","Westminster","Arvada","Rialto","Everett","Palm Bay","College Station","Broken Arrow","Sparks","Wichita Falls","Green Bay","Daly City","Meridian","League City","Tyler","Lewisville","Davie","Sandy Springs","Lakeland","Renton","Pearland","Allen","Cary","Round Rock","Davenport","Erie","Santa Barbara","Edison","Vacaville","San Mateo","Hesperia","Kenosha","South Bend","Carrollton","Yakima","Kalamazoo","El Cajon","Orem","Largo","Lynn","Temecula","Bend","Lancaster","Rock Hill","Quincy","Sunrise","Coral Springs","Palm Coast","Tuscaloosa","Bend OR","Medford","Bellingham","Olympia","Yakima WA","Kennewick","Richland","Auburn WA","Federal Way","Kirkland","Redmond","Shoreline","Burien","Lacey","Puyallup","Lakewood WA","Bothell","Issaquah","Sammamish","Maple Valley","Covington WA"],
+     "CA": ["Brampton","Surrey","Laval","Markham","Vaughan","Gatineau","Longueuil","Burnaby","Regina","Richmond BC","Oakville","Burlington","Oshawa","Sherbrooke","Saguenay","Levis","Abbotsford","Coquitlam","Trois-Rivieres","Guelph","Whitby","Cambridge Ontario","Milton","St Catharines","Ajax","Delta","Chatham-Kent","Brantford","Red Deer","Kamloops","Nanaimo","Lethbridge","Thunder Bay","Saint John","Moncton","Fredericton","Charlottetown","St Johns"],
+     "AE": ["Al Ain","Fujairah","Ras al Khaimah"],
+     "EU": ["Newcastle","Nottingham","Southampton","Brighton","Oxford","Cambridge","York","Aberdeen","Inverness","Exeter","Norwich","Leicester","Coventry","Hull","Bradford","Stoke-on-Trent","Wolverhampton","Derby","Swansea","Milton Keynes","Northampton","Reading","Luton","Dudley","Newport","Preston","Sunderland","Walsall","Bournemouth","Southend","Swindon","Huddersfield","Poole","Middlesbrough","Blackpool","Bolton","Stockport","Telford","Dortmund","Essen","Bremen","Duisburg","Bochum","Wuppertal","Bielefeld","Bonn","Munster","Mannheim","Augsburg","Wiesbaden","Gelsenkirchen","Monchengladbach","Braunschweig","Chemnitz","Kiel","Aachen","Halle","Magdeburg","Freiburg","Krefeld","Lubeck","Oberhausen","Erfurt","Mainz","Rostock","Kassel","Hagen","Potsdam","Saarbrucken","Hamm","Mulheim","Herne","Ludwigshafen","Leverkusen","Oldenburg","Osnabruck","Solingen","Heidelberg","Neuss","Darmstadt","Paderborn","Regensburg","Ingolstadt","Wurzburg","Furth","Ulm","Heilbronn","Pforzheim","Wolfsburg","Offenbach","Gottingen","Bottrop","Trier","Recklinghausen","Reutlingen","Bremerhaven","Koblenz","Bergisch Gladbach","Jena","Remscheid","Erlangen","Moers","Siegen","Hildesheim","Salzgitter","Cottbus","Kaiserslautern","Schwerin","Witten","Gera","Iserlohn","Tubingen","Giessen","Flensburg","Ratingen","Hanau","Esslingen","Ludwigsburg","Konstanz","Worms","Marburg","Delmenhorst","Wilhelmshaven","Viersen","Rheine","Lippstadt","Detmold","Dormagen","Bayreuth","Aschaffenburg","Bamberg","Kempten","Plauen","Gutersloh","Weimar","Neubrandenburg","Greifswald","Stralsund","Passau","Friedrichshafen","Schweinfurt","Offenburg","Heidenheim","Rosenheim","Bad Kreuznach","Wesel","Frankfurt Oder","Bordeaux","Nantes","Toulouse","Nice","Strasbourg","Montpellier","Lille","Rennes","Reims","Toulon","Grenoble","Dijon","Angers","Nimes","Clermont-Ferrand","Le Mans","Aix-en-Provence","Brest","Tours","Amiens","Limoges","Annecy","Perpignan","Besancon","Orleans","Rouen","Mulhouse","Caen","Nancy","Avignon","Poitiers","Versailles","Pau","La Rochelle","Calais","Antibes","Beziers","Colmar","Bourges","Dunkerque","Saint-Etienne","Valence FR","Quimper","Vannes","Lorient","Saint-Nazaire","Hyeres","Chartres","Beauvais","Cholet","La Seyne-sur-Mer","Frejus","Arles","Laval FR","Belfort","Evreux","Brive-la-Gaillarde","Auxerre","Charleville-Mezieres","Boulogne-sur-Mer","Saint-Brieuc","Bayonne","Castres","Antibes","Montauban","Niort","Chambery","Lorient","Saint-Quentin","Beziers","La Rochelle","Calais","Antibes","Beziers","Colmar","Bourges","Dunkerque"],
+     "AU": ["Toowoomba","Ballarat","Bendigo","Albury","Launceston","Mackay","Rockhampton","Bunbury","Coffs Harbour","Bundaberg","Wagga Wagga","Hervey Bay","Mildura","Shepparton","Port Macquarie","Gladstone","Traralgon","Tamworth","Nowra","Bathurst","Dubbo","Geraldton","Kalgoorlie","Albany","Warrnambool","Devonport","Burnie","Lismore","Armidale","Griffith","Goulburn","Orange NSW","Busselton","Karratha","Whyalla","Port Lincoln","Mount Gambier","Horsham","Wodonga","Wangaratta","Echuca","Swan Hill","Sale","Bairnsdale","Warragul","Morwell"],
+     "NZ": ["Rotorua","New Plymouth","Whangarei","Invercargill","Hastings","Napier","Porirua","Upper Hutt","Lower Hutt","Gisborne","Timaru","Blenheim","Taupo","Masterton","Levin","Ashburton","Whakatane","Greymouth","Oamaru","Tokoroa","Feilding","Cambridge NZ","Te Awamutu","Pukekohe","Rangiora","Rolleston","Kaiapoi","Queenstown","Wanaka","Alexandra","Cromwell","Gore","Balclutha","Mosgiel"],
+    }
+    for reg in new_cities:
+        seen=set(); ded=[]
+        for c in new_cities[reg]:
+            if c not in seen and c not in CITIES.get(reg,[]):
+                seen.add(c); ded.append(c)
+        new_cities[reg]=ded
+    merged={reg: CITIES.get(reg,[])+new_cities.get(reg,[])
+            for reg in set(CITIES)|set(new_cities)}
+    for term in ("shopify plus partner in {c}",
+                 "shopify web design agency in {c}",
+                 "shopify migration agency in {c}"):
+        maxlen=max(len(v) for v in merged.values())
+        for i in range(maxlen):
+            for region,cities in merged.items():
+                if i < len(cities):
+                    c=cities[i]
+                    qs.append((term.format(c=c), region, c))
+    qs.extend([
+        ("Shopify Agentur Stuttgart","EU","Stuttgart"),
+        ("Shopify Agentur Dusseldorf","EU","Dusseldorf"),
+        ("agence Shopify Bordeaux","EU","Bordeaux"),
+        ("agence Shopify Nantes","EU","Nantes"),
+        ("agencia Shopify Sevilla","EU","Seville"),
+        ("agenzia Shopify Bologna","EU","Bologna"),
+        ("Shopify bureau Eindhoven","EU","Eindhoven"),
+        ("Shopify byra Goteborg","EU","Gothenburg"),
+        ("agencja Shopify Gdansk","EU","Gdansk"),
+        ("Shopify agentura Brno","EU","Brno")])
     return qs
 
 def maps_scrape_queries(page, query, delay=4.0, max_results=300,
